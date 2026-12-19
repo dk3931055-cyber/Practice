@@ -1,0 +1,20 @@
+package com.omrBranch;
+
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
+
+public class Execution1 {
+	
+	//WebDriver driver;
+	
+	@Parameters("browser")
+	@BeforeClass
+	
+	public void setUp() {
+		// TODO Auto-generated method stub
+
+	}
+	
+	
+
+}

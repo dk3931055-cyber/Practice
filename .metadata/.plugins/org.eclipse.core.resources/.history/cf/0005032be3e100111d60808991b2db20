@@ -1,0 +1,97 @@
+package com.omrBranch.pojo.getSearchResult;
+
+public class getSearchResult_Output_Pojo {
+	
+	
+	// import com.fasterxml.jackson.databind.ObjectMapper; // version 2.11.1
+	// import com.fasterxml.jackson.annotation.JsonProperty; // version 2.11.1
+	/* ObjectMapper om = new ObjectMapper();
+	Root root = om.readValue(myJsonString, Root.class); */
+	public class AttributeOption{
+	    public int id;
+	    public int attribute_id;
+	    public String value;
+	    public String status;
+	    public String created_at;
+	    public String updated_at;
+	}
+
+	public class Datum{
+	    public int id;
+	    public String product_code;
+	    public String image;
+	    public String name;
+	    public String description;
+	    public String manage_stock;
+	    public String quick_grab;
+	    public String is_exclusive;
+	    public String status;
+	    public String medium_image;
+	    public int cart_count;
+	    public String price;
+	    public String special_price;
+	    public String original_special_price;
+	    public int discount;
+	    public ArrayList<int> product_variation_option;
+	    public int product_variation_id;
+	    public ArrayList<Variation> variations;
+	    public int is_favorite;
+	}
+
+	public class Option{
+	    public int id;
+	    public int product_id;
+	    public int variation_id;
+	    public String attribute_id;
+	    public int attribute_value_id;
+	    public String status;
+	    public String created_at;
+	    public String updated_at;
+	    public AttributeOption attribute_option;
+	}
+
+	public class Root{
+	    public int status;
+	    public String message;
+	    public String currency;
+	    public ArrayList<Datum> data;
+	    public int cart_count;
+	}
+
+	public class Variation{
+	    public int id;
+	    public int product_id;
+	    public String weight;
+	    public int unit_id;
+	    public int qty;
+	    public String price;
+	    public String special_price;
+	    public int max_qty;
+	    public String status;
+	    public String created_at;
+	    public String updated_at;
+	    public int cart_count;
+	    public String original_special_price;
+	    public int discount;
+	    public int is_available;
+	    public int is_favorite;
+	    public String specifications;
+	    public ArrayList<VariationOption> variation_option;
+	    public ArrayList<Option> options;
+	}
+
+	public class VariationOption{
+	    public int id;
+	    public int product_id;
+	    public int variation_id;
+	    public String attribute_id;
+	    public int attribute_value_id;
+	    public String status;
+	    public String created_at;
+	    public String updated_at;
+	}
+
+
+	
+
+}

@@ -1,0 +1,47 @@
+package jUnit;
+
+import java.time.Duration;
+
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import net.bytebuddy.implementation.bytecode.assign.TypeCasting;
+
+import org.junit.After;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.Test;
+
+public class Sample {
+	
+	static WebDriver driver;
+	
+	@BeforeClass
+	public static void beforeClass() {
+		
+		driver = new ChromeDriver();
+		driver.get("https://www.omrbranch.com/");
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+		
+	}
+
+	
+	@AfterClass
+	public static void afterClass() {
+		
+		driver.quit();
+
+	}
+	
+	@Before
+	public static void beforeMethod() {
+		
+	TakesScreenshot screenshot = (TakesScreenshot) driver;
+
+	}
+	
+	
+}

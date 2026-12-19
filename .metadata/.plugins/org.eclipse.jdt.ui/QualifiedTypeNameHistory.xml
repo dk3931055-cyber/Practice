@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.omrBranch.pastmanBasicAuthLogin.SearchProduct_Input_Pojo"/>
+    <fullyQualifiedTypeName name="com.omrBranch.pastmanBasicAuthLogin.SearchProductData"/>
+    <fullyQualifiedTypeName name="com.omrBrach.utility.BaseClass"/>
+    <fullyQualifiedTypeName name="com.omrBrach.postmanBasicAuthLogin.PostmanBasicAuthLogin_Output_Pojo"/>
+    <fullyQualifiedTypeName name="lombok.AllArgsConstructor"/>
+    <fullyQualifiedTypeName name="lombok.NoArgsConstructor"/>
+    <fullyQualifiedTypeName name="lombok.Data"/>
+</qualifiedTypeNameHistroy>

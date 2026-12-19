@@ -1,0 +1,13 @@
+package com.omrBranch.pastmanBasicAuthLogin;
+
+public class SearchProduct_Output_Pojo {
+
+	public int status;
+	public String message;
+	public ArrayList<Datum> data;
+	public String currency;
+
+
+
+
+}

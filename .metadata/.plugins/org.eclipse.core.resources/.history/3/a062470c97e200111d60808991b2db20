@@ -1,0 +1,13 @@
+package com.omrBrach.postmanBasicAuthLogin;
+
+public class PostmanBasicAuthLogin {
+	
+	public int status;
+    public String message;
+    public Data data;
+    public String refer_msg;
+    public int cart_count;
+    public String role;
+
+
+}

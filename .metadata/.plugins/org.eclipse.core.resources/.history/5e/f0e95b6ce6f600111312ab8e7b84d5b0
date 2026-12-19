@@ -1,0 +1,104 @@
+package com.omrBranch;
+
+import org.testng.Assert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Test;
+
+public class ProviderData {
+
+	WebDriver driver;
+	@Parameters("browser")
+	@BeforeClass
+
+	public void setup(String browserName) {
+
+		switch (browserName) {
+		case "Chrome":  driver = new ChromeDriver();
+
+		break;
+
+
+		case "Firefox":  driver = new FirefoxDriver();
+
+		break;
+
+
+		case "Edge":  driver = new EdgeDriver();
+
+		break;
+
+		default:
+			System.out.println("Invalid Browser");
+			break;
+		}
+
+	}
+
+
+	@DataProvider(name = "loginData")
+	public Object[][] getLoginData() {
+
+		return new Object[][] {
+
+			{"dk3931055@gmail.com", "Dinesh@123"},
+			{"dk@gmail.com", "Dinesh@123"},
+			{"dk3931055@gmail.com", "Dinesh123"},
+			{"dk3931055", "Dinesh#123"}
+		};
+	}
+
+
+
+	@Test(dataProvider = "loginData")
+	public void login (String user, String pass) {
+
+		WebElement userName = driver.findElement(By.id("email"));
+		userName.sendKeys(user);
+
+		String userValue = userName.getDomProperty("Value");
+
+		if (userValue.equals(user)) {
+
+			Assert.assertEquals(userValue, user,"verify username");
+
+		}
+		else {
+			Assert.fail("Username is wrong: " + userValue);
+		}
+
+		WebElement password = driver.findElement(By.id("pass"));
+		password.sendKeys("pass");
+
+		String passValue = password.getDomProperty("value");
+
+		if (passValue.equals(pass)) {
+
+			Assert.assertEquals(passValue, pass, "verify password");
+		}
+		else {
+			Assert.fail("Password is wrong: " + passValue);
+		}
+
+		WebElement btnLogin = driver.findElement(By.xpath("//button[@type='submit']"));
+		btnLogin.click();
+
+
+		try {
+			Thread.sleep(3000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+	}
+
+
+
+
+}

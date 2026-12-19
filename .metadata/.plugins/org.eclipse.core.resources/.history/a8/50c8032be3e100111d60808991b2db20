@@ -1,0 +1,5 @@
+package com.omrBranch.pojo.getSearchResult;
+
+public class getSearchResult_Input_Pojo {
+
+}

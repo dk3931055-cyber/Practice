@@ -1,0 +1,83 @@
+package jUnit;
+
+import java.io.File;
+import java.time.Duration;
+
+import org.apache.commons.io.FileUtils;
+import org.junit.After;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+
+
+public class Sample {
+	
+	static WebDriver driver;
+	
+	@BeforeClass
+	public static void beforeClass() {
+		
+		driver = new ChromeDriver();
+		driver.get("https://www.omrbranch.com/");
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
+		
+	}
+
+	
+	@AfterClass
+	public static void afterClass() {
+		
+		driver.quit();
+
+	}
+	
+	@Before
+	public void beforeMethod()throws Exception {
+		
+	TakesScreenshot screenshot = (TakesScreenshot) driver;
+	
+	File s = screenshot.getScreenshotAs(OutputType.FILE);
+	
+	FileUtils.copyFile(s,new File("D:\\eclipse-workspace\\TestNg\\src\\test\\resources\\Output"));
+	
+	}
+	
+	
+	@After
+	public void afterMethod()throws Exception {
+		
+		TakesScreenshot screenshot = (TakesScreenshot) driver;
+		
+		File s = screenshot.getScreenshotAs(OutputType.FILE);
+		
+		FileUtils.copyFile(s,new File("D:\\eclipse-workspace\\TestNg\\src\\test\\resources\\Output"));
+		
+	}
+	
+	@Test
+	public void login() {
+
+		WebElement username = driver.findElement(By.id("email"));
+		username.sendKeys("dk3931055@gmail.com");
+		
+		String name = username.getDomProperty("value");
+		
+		Assert.assertEquals("verify username","dk3931055@gmail.com", name);
+		
+		
+		
+	}
+	
+	
+	
+	
+}

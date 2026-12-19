@@ -1,0 +1,7 @@
+package com.omrBranch.pastmanBasicAuthLogin;
+
+public class SearchProduct_Input_Pojo {
+	
+	  public String text;
+
+}

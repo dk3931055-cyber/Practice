@@ -1,0 +1,25 @@
+package com.omrBranch;
+
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
+
+public class DataProvider {
+	
+	WebDriver driver;
+	@Parameters("browser")
+	@BeforeClass
+	
+	private void setup(String browserName) {
+		
+		switch (browserName) {
+		case "Chrome":  
+			
+			break;
+
+		default:
+			break;
+		}
+
+	}
+
+}

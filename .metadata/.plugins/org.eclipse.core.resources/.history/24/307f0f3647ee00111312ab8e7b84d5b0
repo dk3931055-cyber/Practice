@@ -1,0 +1,11 @@
+package com.omrBranch;
+
+import org.testng.annotations.Parameters;
+
+public class Execution1 {
+	
+	@Parameters("browser");
+	
+	
+
+}

@@ -1,0 +1,29 @@
+package com.omrBranch;
+
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
+
+public class Execution1 {
+	
+	WebDriver driver;
+	
+	@Parameters("browser")
+	@BeforeClass
+	
+	public void setUp(String browserName) {
+		
+		switch (browserName) {
+		case "Chrome":  driver = new ChromeDriver();
+			
+			break;
+
+		default:
+			break;
+		}
+		
+
+	}
+	
+	
+
+}
